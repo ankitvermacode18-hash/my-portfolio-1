@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ankit Verma — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #eef1f7;
+        color: #1e293b;
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        position: relative;
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding: 14mm 15mm 11mm;
+        overflow: hidden;
+        background: #ffffff;
+      }
+
+      .accent-bar {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 5mm;
+        background: linear-gradient(90deg, #6d28d9, #8b5cf6 45%, #3b82f6);
+      }
+
+      header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 8mm;
+        padding-top: 3mm;
+        padding-bottom: 5mm;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .name {
+        font-family: "Sora", "Inter", sans-serif;
+        font-size: 25pt;
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: #0f172a;
+      }
+
+      .name span {
+        color: #7c3aed;
+      }
+
+      .role {
+        margin-top: 1.6mm;
+        font-size: 9.4pt;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: #4f46e5;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.5mm;
+        margin-top: 2.2mm;
+        padding: 1mm 2.5mm;
+        border: 1px solid #a7f3d0;
+        border-radius: 99px;
+        background: #ecfdf5;
+        color: #047857;
+        font-size: 7.5pt;
+        font-weight: 600;
+      }
+
+      .badge::before {
+        content: "";
+        width: 1.6mm;
+        height: 1.6mm;
+        border-radius: 50%;
+        background: #10b981;
+      }
+
+      .contact {
+        flex-shrink: 0;
+        text-align: right;
+        font-size: 8pt;
+        line-height: 1.65;
+        color: #475569;
+      }
+
+      .contact a {
+        color: #475569;
+        text-decoration: none;
+      }
+
+      .contact strong {
+        color: #0f172a;
+        font-weight: 600;
+      }
+
+      section {
+        margin-top: 6.2mm;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 2.5mm;
+        margin: 0 0 2.8mm;
+        font-family: "Sora", "Inter", sans-serif;
+        font-size: 8.6pt;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #0f172a;
+      }
+
+      .section-title::before {
+        content: "";
+        width: 2.2mm;
+        height: 2.2mm;
+        border-radius: 0.6mm;
+        background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      }
+
+      .section-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, #e2e8f0, transparent);
+      }
+
+      p {
+        margin: 0;
+        font-size: 9.1pt;
+        line-height: 1.65;
+        color: #334155;
+      }
+
+      .edu-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 6mm;
+      }
+
+      .edu-title {
+        font-size: 10.2pt;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .edu-school {
+        margin-top: 0.8mm;
+        font-size: 8.9pt;
+        font-weight: 500;
+        color: #475569;
+      }
+
+      .edu-date {
+        flex-shrink: 0;
+        padding: 1.2mm 2.6mm;
+        border: 1px solid #e0e7ff;
+        border-radius: 2mm;
+        background: #eef2ff;
+        color: #4f46e5;
+        font-size: 8pt;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .edu-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.6mm;
+        margin-top: 2.4mm;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 0.9mm 2.4mm;
+        border: 1px solid #e2e8f0;
+        border-radius: 1.6mm;
+        background: #f8fafc;
+        color: #475569;
+        font-size: 7.7pt;
+        font-weight: 500;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.2mm 8mm;
+      }
+
+      .skill-row {
+        display: flex;
+        gap: 2mm;
+        font-size: 8.7pt;
+        line-height: 1.55;
+      }
+
+      .skill-label {
+        flex: 0 0 22mm;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .skill-list {
+        color: #334155;
+      }
+
+      .project {
+        padding: 3.4mm 0;
+        border-top: 1px solid #eef2f7;
+      }
+
+      .project:first-of-type {
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .project:last-of-type {
+        padding-bottom: 0;
+      }
+
+      .project-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4mm;
+      }
+
+      .project-name {
+        font-size: 9.8pt;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .project-links {
+        display: flex;
+        flex-shrink: 0;
+        gap: 2mm;
+      }
+
+      .pill-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 1mm;
+        padding: 0.8mm 2.2mm;
+        border: 1px solid #ddd6fe;
+        border-radius: 1.6mm;
+        background: #f5f3ff;
+        color: #6d28d9;
+        font-size: 7.2pt;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .project-stack {
+        margin-top: 0.8mm;
+        font-size: 7.8pt;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: #6366f1;
+      }
+
+      .project-desc {
+        margin-top: 1mm;
+        font-size: 8.6pt;
+        line-height: 1.55;
+        color: #475569;
+      }
+
+      .profiles {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5mm;
+      }
+
+      .profile {
+        padding: 2.8mm 3mm;
+        border: 1px solid #e2e8f0;
+        border-radius: 2.4mm;
+        background: #f8fafc;
+      }
+
+      .profile-name {
+        font-size: 8.3pt;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .profile-handle {
+        margin-top: 0.5mm;
+        font-size: 7.6pt;
+        color: #6366f1;
+        word-break: break-all;
+      }
+
+      .footer-note {
+        display: flex;
+        justify-content: space-between;
+        gap: 4mm;
+        margin-top: 6mm;
+        padding-top: 3.4mm;
+        border-top: 1px solid #e2e8f0;
+        font-size: 7.4pt;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="accent-bar"></div>
+
+      <header>
+        <div>
+          <div class="name">Ankit <span>Verma</span></div>
+          <div class="role">
+            Aspiring Full Stack MERN Developer · B.Tech Computer Science Student
+          </div>
+          <div class="badge">Open to Internship Opportunities</div>
+        </div>
+        <div class="contact">
+          <div><strong>Kanpur, Uttar Pradesh, India</strong></div>
+          <div>
+            <a href="https://github.com/ankitvermacode18-hash"
+              >github.com/ankitvermacode18-hash</a
+            >
+          </div>
+          <div>
+            <a href="https://linkedin.com/in/ankit-verma-a1n2k3i4/"
+              >linkedin.com/in/ankit-verma-a1n2k3i4</a
+            >
+          </div>
+          <div>
+            <a href="https://leetcode.com/u/Ankit_Verma_111/"
+              >leetcode.com/u/Ankit_Verma_111</a
+            >
+          </div>
+        </div>
+      </header>
+
+      <section>
+        <h2 class="section-title">Profile</h2>
+        <p>
+          Computer Science Engineering student pursuing B.Tech (2024–2028) with
+          experience in frontend technologies and a strong interest in full
+          stack development. Passionate about building modern, scalable, and
+          user-friendly web applications, solving problems, and transforming
+          ideas into real-world digital products.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Education</h2>
+        <div class="edu-row">
+          <div>
+            <div class="edu-title">
+              Bachelor of Technology — Computer Science Engineering
+            </div>
+            <div class="edu-school">
+              Dr. Ambedkar Institute of Technology for Divyangjan, Kanpur, Uttar
+              Pradesh
+            </div>
+          </div>
+          <div class="edu-date">2024 – 2028 · In Progress</div>
+        </div>
+        <div class="edu-meta">
+          <span class="tag">Software Development</span>
+          <span class="tag">Web Technologies</span>
+          <span class="tag">Full Stack Development</span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-row">
+            <span class="skill-label">Frontend</span>
+            <span class="skill-list"
+              >HTML5, CSS3, JavaScript, React.js, Tailwind CSS</span
+            >
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Backend</span>
+            <span class="skill-list">Node.js, Express.js, REST APIs</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Database</span>
+            <span class="skill-list">MongoDB, SQL</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Programming</span>
+            <span class="skill-list">Java</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Tools</span>
+            <span class="skill-list">Git, GitHub, VS Code</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Projects</h2>
+
+        <div class="project">
+          <div class="project-head">
+            <div class="project-name">YourCareerSathi</div>
+            <div class="project-links">
+              <a class="pill-link" href="https://your-career-sathi.vercel.app"
+                >Live Demo ↗</a
+              >
+              <a
+                class="pill-link"
+                href="https://github.com/ankitvermacode18-hash/YourCareerSathi"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+          <div class="project-stack">
+            React · Node.js · Express.js · MongoDB
+          </div>
+          <p class="project-desc">
+            An AI-powered career guidance platform designed to help students
+            explore career opportunities, improve their skills, and make
+            informed career decisions.
+          </p>
+        </div>
+
+        <div class="project">
+          <div class="project-head">
+            <div class="project-name">ThandAlert</div>
+            <div class="project-links">
+              <a
+                class="pill-link"
+                href="https://github.com/ankitvermacode18-hash/ThandAlert"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+          <div class="project-stack">
+            React · Tailwind CSS · Node.js · Express.js · AWS
+          </div>
+          <p class="project-desc">
+            An AI-powered cold wave emergency assistance platform designed to
+            provide weather-related alerts and useful safety information.
+          </p>
+        </div>
+
+        <div class="project">
+          <div class="project-head">
+            <div class="project-name">Student Management System</div>
+            <div class="project-links">
+              <a
+                class="pill-link"
+                href="https://github.com/ankitvermacode18-hash/StudentManagementSystem-SMS-"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+          <div class="project-stack">
+            React · Node.js · Express.js · MongoDB · JWT
+          </div>
+          <p class="project-desc">
+            A full-stack student management platform for managing attendance,
+            academic results, assignments, fees, subjects, and student records.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Coding Profiles</h2>
+        <div class="profiles">
+          <div class="profile">
+            <div class="profile-name">GitHub</div>
+            <div class="profile-handle">ankitvermacode18-hash</div>
+          </div>
+          <div class="profile">
+            <div class="profile-name">LinkedIn</div>
+            <div class="profile-handle">ankit-verma-a1n2k3i4</div>
+          </div>
+          <div class="profile">
+            <div class="profile-name">LeetCode</div>
+            <div class="profile-handle">Ankit_Verma_111</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        <span>Portfolio · ANKIT.DEV</span>
+        <span>Continuously learning backend development and problem solving.</span>
+      </div>
+    </div>
+  </body>
+</html>
